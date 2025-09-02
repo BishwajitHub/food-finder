@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <!-- google.font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mozilla+Headline:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+      <!-- font awesom -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- Connect.style.css -->
+     <link rel="stylesheet" type="text/css" href="style.css">
+    <title>Popular Restaurants</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+<!-- nav bar -->
+      <nav class="navbar">
+        <div class="navdiv">
+            <div class="logo"><a href="#">Tasty Kitchens</a></div>
+
+            <Ul>
+                <li><a href="#"> Home</a></li>
+                <li><a href="#"> Cart</a></li>
+                <li><a href="#"> Contact</a></li>
+                <button><a href="#">SignIn</a></button>
+                <button><a href="#">SignOut</a></button>
+            </Ul>
+        </div>
+      </nav>
+
+      <!-- Image Slider Section -->
+<div class="slider">
+  <div class="slides">
+    <div class="slide active">
+      <img src="0.png" alt="Slide 1">
+    </div>
+    <div class="slide">
+      <img src="1.png" alt="Slide 2">
+    </div>
+    <div class="slide">
+      <img src="2.png" alt="Slide 3">
+    </div>
+    <div class="slide">
+      <img src="3.png" alt="Slide 4">
+    </div>
+  </div>
+
+  <!-- Dots (pagination) -->
+  <div class="dots">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+</div>
+
+
+<!-- hero.section.start -->
+
+<div id="hero">
+    <div id="hero_content">
+        <h1>Popular Restaurants</h1>
+        <p>Select Your favourite restaurant special dish and make your day happy...</p>
+    <select id="Rateing⭐">
+        <option value="">- -select price --</option>
+        <option value="5">Highest rating</option>
+        <option value="4">Lowest rating</option>
+        
+      </select>
+    </div>
+</div>
+<h3>
+      
+      <select id="Rateing⭐">
+        <option value="">- Drop your openion -</option>
+        <option value="5">⭐⭐⭐⭐⭐ (5 Stars)</option>
+        <option value="4">⭐⭐⭐⭐ (4 Stars)</option>
+        <option value="3">⭐⭐⭐ (3 Stars)</option>
+        <option value="2">⭐⭐ (2 Stars)</option>
+        <option value="1">⭐ (1 Star)</option>
+      </select>
+    </h3>
+<!-- hero.section.End -->
+<!-- javascript for the slider pic  --><script>
+let index = 0;
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
+
+function showSlide(n) {
+  slides.forEach((slide, i) => {
+    slide.classList.remove("active");
+    dots[i].classList.remove("active");
+  });
+  slides[n].classList.add("active");
+  dots[n].classList.add("active");
+}
+
+function nextSlide() {
+  index = (index + 1) % slides.length;
+  showSlide(index);
+}
+
+setInterval(nextSlide, 3000); // auto-change every 3s
+
+dots.forEach((dot, i) => {
+  dot.addEventListener("click", () => {
+    index = i;
+    showSlide(index);
+  });
+});
+</script>
+
+
+
+
+    
+</body>
+</html>
